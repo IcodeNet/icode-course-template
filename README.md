@@ -31,11 +31,11 @@ Then work through the checklist below, and replace the example steps with your o
 
 ### What to change
 
-- [ ] **Title:** `title` in `course/course.json`, the heading of this README, and `name` in `.devcontainer/devcontainer.json`.
-- [ ] **Package name:** `name` and `description` in `course/package.json` (`icode-course-<slug>`), and `name` in `course/package-lock.json` (run `npm install` in `course/` after the change).
-- [ ] **Repository URL:** replace every match of `git grep icode-course-template` with the new repository's name, except the `gh repo create … --template` line in this README. That covers `repository` in `course/course.json` (the workshop's "Report a problem" flag opens issues there), the Codespaces badge and the Issues link in this README, and `KNOWN_SIGN_IN` in `scripts/check-links.mjs` with the URLs in `scripts/check-links.test.mjs`, which must change together for the tests to pass.
+- [ ] **README:** replace everything above **Learner quick start** with the course's own introduction: its title, what a learner builds, a module table and the Codespaces badge pointing at the new repository. The template's own sections, this checklist included, stay in the template.
+- [ ] **Title:** `title` in `course/course.json` and `name` in `.devcontainer/devcontainer.json`.
+- [ ] **Package name:** `name` and `description` in `course/package.json` (`icode-course-<slug>`), and `name` in `course/package-lock.json` (edit both by hand).
+- [ ] **Repository URL:** after the README step above, replace every remaining match of `git grep icode-course-template` with the new repository's name. That covers `repository` in `course/course.json` (the workshop's "Report a problem" flag opens issues there), the Issues link in the README, and `KNOWN_SIGN_IN` in `scripts/check-links.mjs` with the URLs in `scripts/check-links.test.mjs`, which must change together for the tests to pass.
 - [ ] **Licence:** this template is MIT. A free course keeps `LICENSE` and its copyright line. A paid course replaces `LICENSE` with its commercial licence before anything is published, and its repository stays private.
-- [ ] **Codespaces badge:** change `IcodeNet/icode-course-template` in the badge link to the new repository.
 - [ ] **Mission:** the mission section of `AGENTS.md`.
 - [ ] **Example steps:** replace steps `01`–`04` and their modules in `course/course.json`. Every example file says it is the example to replace.
 - [ ] **Learner review:** run [`docs/learner-review-rubric.md`](docs/learner-review-rubric.md) before the course is listed.
