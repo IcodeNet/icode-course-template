@@ -124,6 +124,8 @@ const learnerStateBefore = await stateHashes(learnerState);
 // .workshop would push out the learner's own; the copy keeps every engine write away from it.
 const scratch = await mkdtemp(join(tmpdir(), "icode-acceptance-"));
 process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
+// A signal ends the process without an exit event, so Ctrl+C and SIGTERM exit normally and the copy is still removed.
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.once(signal, () => process.exit(code));
 for (const name of ["course.json", "package.json", "tsconfig.json", "icode", "exercises"])
   await cp(join(root, name), join(scratch, name), { recursive: true, filter: (src) => !/[\\/]node_modules([\\/]|$)/.test(relative(root, src)) });
 await symlink(join(root, "node_modules"), join(scratch, "node_modules"), "junction");
