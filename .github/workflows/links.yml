@@ -93,6 +93,7 @@ jobs:
       - name: Check every link
         id: check
         continue-on-error: true
+        shell: bash
         env:
           EVENT: ${{ github.event_name }}
           FIX: ${{ inputs.fix }}
