@@ -2,7 +2,7 @@
 // and a learner can turn a failing playground into a passing one. Run in CI.
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { mkdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
@@ -21,16 +21,26 @@ const scratch = await scratchDir("browser");
 const configHome = await scratchDir("config");
 let child, closed, browser, stopping;
 // Closes the browser and stops the workshop (run.mjs passes SIGTERM on to the engine, which stops its servers and test
-// runs), then waits for the workshop to exit. A workshop that is still running after 10 s is killed with its process
-// group, so a stuck engine cannot hold the run open. Only after that does the process exit and remove the copy.
+// runs), then waits for the workshop to exit. A workshop that is still running after 10 s is killed with the servers
+// it started, so a stuck engine cannot hold the run open. Only after that does the process exit and remove the copy.
 const killWorkshop = () => {
   if (!child || child.exitCode !== null || child.signalCode !== null) return;
-  console.error("The workshop did not stop; killing it. Servers the engine started may still hold ports 4317, 4318 and 5173.");
-  if (process.platform === "win32") spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+  console.error("The workshop has not stopped; killing it and the servers it started.");
+  // taskkill /T ends the whole process tree, and finishes before this process exits.
+  if (process.platform === "win32") spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
   else {
-    try {
-      process.kill(-child.pid, "SIGKILL");
-    } catch {}
+    // The engine starts its servers in their own process groups, so every descendant is listed first (while the parent
+    // links still exist), then each one's group and process is killed, and the workshop's last.
+    const descendants = (pid) =>
+      (spawnSync("pgrep", ["-P", String(pid)], { encoding: "utf8" }).stdout ?? "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .flatMap((c) => [Number(c), ...descendants(Number(c))]);
+    for (const pid of [...descendants(child.pid), child.pid])
+      for (const target of [-pid, pid])
+        try {
+          process.kill(target, "SIGKILL");
+        } catch {}
   }
 };
 const stopAll = () =>
