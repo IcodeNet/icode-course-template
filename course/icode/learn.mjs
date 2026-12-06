@@ -15,7 +15,8 @@ const HOSTS = [/^https:\/\/learn\.microsoft\.com\//, /^https:\/\/github\.com\/(A
 const MAX_ITEMS = 3;
 /**
  * Retired Microsoft Learn training and credentials. Their URLs redirect to unrelated pages with status 200, so a link
- * checker passes them; this list catches them instead.
+ * checker passes them; this list catches them instead. The list holds Learn pages known to be retired, whatever the
+ * course; keep it, and add any retired page a course finds. The tests in learn.test.mjs use two of its entries.
  */
 export const RETIRED = [
   "training/paths/implement-knowledge-mining-azure-cognitive-search",
