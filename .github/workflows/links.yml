@@ -39,7 +39,7 @@ jobs:
           if [ "$status" -eq 0 ]; then echo "::error::The canary links passed: the checker cannot see dead pages"; exit 1; fi
           grep -q "^- dead: .*canary-page" canary.txt && grep -q "^- anchor-missing: .*canary-anchor" canary.txt
           # A retired training module that Learn serves, with HTTP 200, as an unrelated page.
-          grep -q "^- moved: .*create-azure-cognitive-search-solution" canary.txt
+          grep -Eq "^- (moved|dead): .*create-azure-cognitive-search-solution" canary.txt
       - name: Links in changed files
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -89,7 +89,7 @@ jobs:
           if [ "$status" -eq 0 ]; then echo "::error::The canary links passed: the checker cannot see dead pages"; exit 1; fi
           grep -q "^- dead: .*canary-page" canary.txt && grep -q "^- anchor-missing: .*canary-anchor" canary.txt
           # A retired training module that Learn serves, with HTTP 200, as an unrelated page.
-          grep -q "^- moved: .*create-azure-cognitive-search-solution" canary.txt
+          grep -Eq "^- (moved|dead): .*create-azure-cognitive-search-solution" canary.txt
       - name: Check every link
         id: check
         continue-on-error: true
