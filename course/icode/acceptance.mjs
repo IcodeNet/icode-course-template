@@ -123,7 +123,12 @@ const learnerStateBefore = await stateHashes(learnerState);
 // this process exits. The engine keeps a bounded number of backups per step, so journey backups in the learner's
 // .workshop would push out the learner's own; the copy keeps every engine write away from it.
 const scratch = await mkdtemp(join(tmpdir(), "icode-acceptance-"));
-process.on("exit", () => rmSync(scratch, { recursive: true, force: true }));
+process.on("exit", () => rmSync(scratch, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+// A signal ends the process without an exit event. On Ctrl+C or SIGTERM the running test is stopped first (the engine runs
+// it in its own process group, which a terminal signal does not reach), then the process exits so the copy is removed.
+// The listener stays in place, so a second Ctrl+C during removal is caught too.
+const stop = new AbortController();
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.on(signal, () => (stop.abort(), process.exit(code)));
 for (const name of ["course.json", "package.json", "tsconfig.json", "icode", "exercises"])
   await cp(join(root, name), join(scratch, name), { recursive: true, filter: (src) => !/[\\/]node_modules([\\/]|$)/.test(relative(root, src)) });
 await symlink(join(root, "node_modules"), join(scratch, "node_modules"), "junction");
@@ -161,7 +166,7 @@ for (const step of steps) {
   for (const variant of ["problem", "solution"]) {
     const workspace = await executionWorkspace(scratch, step.id, variant);
     try {
-      const result = await testLab(scratch, step.id, { workspaceRoot: workspace.path, timeoutMs: 60000 });
+      const result = await testLab(scratch, step.id, { workspaceRoot: workspace.path, timeoutMs: 60000, signal: stop.signal });
       const expected = variant === "solution" ? "passed" : "failed";
       const tests = result.output.replace(/\x1b\[[0-9;]*m/g, "").match(/^\s*Tests\s+[^\n(]*/m);
       results.push({ id: step.id, variant, status: result.status, exitCode: result.exitCode, tests: tests?.[0]?.trim() });
@@ -184,15 +189,15 @@ async function learnerJourney(root) {
   await replaceWorkspace(root, id); // start from the authored starter
   const starter = await readProjectFile(root, id, entry);
   assert.equal(starter, await readProjectFile(root, id, entry, "problem"), "playground must start as the authored starter");
-  assert.equal((await testLab(root, id)).passed, false, "fresh playground must fail");
+  assert.equal((await testLab(root, id, { signal: stop.signal })).passed, false, "fresh playground must fail");
   const solution = await readProjectFile(root, id, entry, "solution");
   await writeProjectFile(root, id, entry, solution);
-  assert.equal((await testLab(root, id)).passed, true, "learner edit must pass");
+  assert.equal((await testLab(root, id, { signal: stop.signal })).passed, true, "learner edit must pass");
   const reset = await replaceWorkspace(root, id);
   assert.equal(await readProjectFile(root, id, entry), starter, "reset must restore the starter");
-  assert.equal((await testLab(root, id)).passed, false, "reset playground must fail again");
+  assert.equal((await testLab(root, id, { signal: stop.signal })).passed, false, "reset playground must fail again");
   await replaceWorkspace(root, id, { backup: reset.backup.split(/[\\/]/).at(-1) });
-  assert.equal((await testLab(root, id)).passed, true, "restoring the backup must bring back learner work");
+  assert.equal((await testLab(root, id, { signal: stop.signal })).passed, true, "restoring the backup must bring back learner work");
   await updateProgress(root, id, true);
   assert.ok((await readProgress(root)).completed.includes(id), "progress must persist");
   await selectWorkspace(root, steps[1].id);
