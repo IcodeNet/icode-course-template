@@ -21,23 +21,41 @@ const scratch = await scratchDir("browser");
 const configHome = await scratchDir("config");
 let child, closed, browser, stopping;
 // Closes the browser and stops the workshop (run.mjs passes SIGTERM on to the engine, which stops its servers and test
-// runs), then waits for the workshop to exit. Only after that does the process exit and remove the copy.
+// runs), then waits for the workshop to exit. A workshop that is still running after 10 s is killed with its process
+// group, so a stuck engine cannot hold the run open. Only after that does the process exit and remove the copy.
+const killWorkshop = () => {
+  if (!child || child.exitCode !== null || child.signalCode !== null) return;
+  console.error("The workshop did not stop; killing it. Servers the engine started may still hold ports 4317, 4318 and 5173.");
+  if (process.platform === "win32") spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+  else {
+    try {
+      process.kill(-child.pid, "SIGKILL");
+    } catch {}
+  }
+};
 const stopAll = () =>
   (stopping ??= (async () => {
     await browser?.close().catch(() => {});
     if (child && child.exitCode === null && child.signalCode === null) child.kill("SIGTERM");
+    const force = setTimeout(killWorkshop, 10000);
     await closed;
+    clearTimeout(force);
   })());
 // A signal ends the process without an exit event: on Ctrl+C or SIGTERM everything is stopped first, then the process
-// exits so the copy is removed.
-for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.on(signal, () => stopAll().finally(() => process.exit(code)));
+// exits so the copy is removed. A second Ctrl+C during that shutdown kills the workshop and exits at once.
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]])
+  process.on(signal, () => (stopping ? (killWorkshop(), process.exit(code)) : stopAll().finally(() => process.exit(code))));
 await copyCourse(root, scratch);
-// The copy uses the course's engine checkout, so run.mjs checks and moves the same checkout to the pin.
-await mkdir(join(root, ".icode"), { recursive: true });
-await symlink(join(root, ".icode"), join(scratch, ".icode"), "junction");
+// The copy uses the course's engine checkout, so run.mjs checks and moves the same checkout to the pin. With
+// ICODE_ENGINE_DIR set, run.mjs uses that checkout and never reads .icode.
+if (!process.env.ICODE_ENGINE_DIR) {
+  await mkdir(join(root, ".icode"), { recursive: true });
+  await symlink(join(root, ".icode"), join(scratch, ".icode"), "junction");
+}
 const engineDir = process.env.ICODE_ENGINE_DIR ? { ICODE_ENGINE_DIR: resolve(root, process.env.ICODE_ENGINE_DIR) } : {};
 const env = { ...process.env, ...engineDir, XDG_CONFIG_HOME: configHome, APPDATA: configHome };
-child = spawn(process.execPath, ["icode/run.mjs", "start"], { cwd: scratch, stdio: ["ignore", "pipe", "pipe"], env });
+// Its own process group (outside Windows) lets a stuck workshop be killed together with the engine it starts.
+child = spawn(process.execPath, ["icode/run.mjs", "start"], { cwd: scratch, stdio: ["ignore", "pipe", "pipe"], env, detached: process.platform !== "win32" });
 closed = once(child, "close");
 let logs = "";
 for (const stream of [child.stdout, child.stderr]) stream.on("data", (x) => (logs = (logs + x).slice(-8000)));
