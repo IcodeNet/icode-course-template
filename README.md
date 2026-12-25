@@ -49,6 +49,7 @@ Runs on your own machine, or in a GitHub codespace.
 
 ```sh
 cd course
+npm run help     # shows the set-up step by step; it only looks, so run it whenever you are unsure
 npm run setup   # installs the pinned Icode engine and the course dependencies
 npm start       # opens the workshop at http://127.0.0.1:5173
 ```
@@ -71,6 +72,7 @@ From `course/`:
 
 | Command | What it does |
 |---|---|
+| `npm run help` | A set-up tutorial in the terminal: shows what is done, explains each step and gives the next command. It changes nothing |
 | `npm run setup` | Clones the pinned engine into `.icode/engine`, installs it and the course dependencies |
 | `npm run doctor` | Checks Node.js, npm and the course dependencies |
 | `npm start` | Starts the workshop UI (5173) and its API (4317) |

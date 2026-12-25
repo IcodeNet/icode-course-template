@@ -7,6 +7,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "help": "node icode/help.mjs",
     "setup": "node icode/run.mjs setup",
     "doctor": "node icode/run.mjs doctor",
     "start": "node icode/run.mjs start",
