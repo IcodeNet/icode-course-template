@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Course title · Replace with your course's subject",
+  "subtitle": "Replace with one sentence: what the learner can do at the end.",
   "repository": "https://github.com/IcodeNet/icode-course-template",
   "tracks": [
     {

@@ -19,6 +19,18 @@ course/
 
 Learners see step numbers within each module (`0.1`, `1.1`): the number at the start of the module title, a dot, and the step's position in the module. Folder IDs are internal two-digit IDs, unique across the course.
 
+## Plan the course
+
+Write the plan before the lessons: problem, goal, main terms, before, lessons, ends with, next. [AGENTS.md](../AGENTS.md) has three worked examples and one to avoid, under "Plan a course from these examples".
+
+## Write the opening first
+
+Module 0 comes before every lesson. Its first step answers four questions for someone who has just arrived: what the course is for, what the main terms mean, how the lessons lead to the goal, and where the course sits on the path to becoming an AI engineer. Three paragraphs start with fixed words, which `npm test` looks for: **The goal.**, **The main terms.** and **Where this course fits.** Lesson 1 then starts by linking back to it.
+
+The workshop also has a home page, which opens before any step. It shows `course/exercises/README.md` above the outline, and the `subtitle` from `course.json` under the title. Put the same three paragraphs there in short: one sentence, a small table and a numbered list of the path are enough.
+
+[Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/00/README.md) is a complete example.
+
 ## Add a module
 
 1. Reserve a block of step IDs for it, with room to grow (for example `10`–`19` for Module 2).
@@ -39,7 +51,7 @@ Learners see step numbers within each module (`0.1`, `1.1`): the number at the s
 
 ## Add a recap
 
-Each module ends with exactly one recap step:
+Each module ends with exactly one recap step (Module 0 may be a single opening step with no recap):
 
 - `lab.json` has `"isRecap": true`, `"entry": "notes.md"`, a `task`, and no `testScript`.
 - `problem/` and `solution/` each hold only `notes.md`, with the same content.
