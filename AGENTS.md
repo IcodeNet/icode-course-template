@@ -17,7 +17,7 @@ Build **<course title>** as an Icode Workshop course in `course/`: every step co
 - TypeScript strict mode, Vitest. Add dependencies only when a step needs them.
 
 ## Opening
-Every course opens with Module 0, before any lesson. Its first step states the goal, explains the main terms in plain English and shows where the course fits on the path to becoming an AI engineer. The paragraphs start with **The goal.**, **The main terms.** and **Where this course fits.**, and `npm test` fails without them. Write it first, not last.
+Every course opens with Module 0, before any lesson. Its first step states the goal, explains the main terms in plain English and shows where the course fits on the path to becoming an AI engineer. The paragraphs start with **The goal.**, **The main terms.** and **Where this course fits.**, and `npm test` fails without them. The course home page, `course/exercises/README.md`, gives the same three in short: the workshop shows it above the outline, before the learner opens any step. Write both first, not last.
 
 ## Plan a course from these examples
 Before you write any lesson, write the plan of the course in the shape below and check it against the examples. Each one turns a request into a structure that fits the path to becoming an AI engineer.
