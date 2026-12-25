@@ -51,7 +51,7 @@ The workshop also has a home page, which opens before any step. It shows `course
 
 ## Add a recap
 
-Each module ends with exactly one recap step:
+Each module ends with exactly one recap step (Module 0 may be a single opening step with no recap):
 
 - `lab.json` has `"isRecap": true`, `"entry": "notes.md"`, a `task`, and no `testScript`.
 - `problem/` and `solution/` each hold only `notes.md`, with the same content.
