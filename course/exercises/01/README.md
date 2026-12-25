@@ -5,9 +5,9 @@
 
 ## Concept
 
-This course teaches one subject through short steps. Each step explains an idea, checks that you understood it, and then proves it in code: you make a failing starter pass its tests.
+Start with the problem the course solves, in two or three sentences that a newcomer understands. Replace this paragraph with yours.
 
-The course states its subject, who it is for and what you build here. Replace this paragraph with that.
+**The goal.** Say what the learner can do at the end that they cannot do now. Then say who the course is for and what they need to know first.
 
 ```text
 Module 0   Welcome: how the course works, and a recap
@@ -17,6 +17,10 @@ Module 1   Your first topic: one hands-on step, and a recap
 Why it matters: a course that runs its own claims is easier to trust and easier to keep correct. Every hands-on step has tests, so "it works" is something you can check, not something you are told.
 
 ## Theory
+
+**The main terms.** Explain the few terms that the whole course rests on, in plain English, and how they differ from each other. Give one example of each. A learner meets these words in every lesson, so they come before lesson 1.
+
+**Where this course fits.** Show the path to becoming an AI engineer: what comes before this course, what it adds, and what comes next, with a link to each course.
 
 **A step.** Each step is a folder with a lesson (this README), a starter (`problem/`, shown as **Starter**), tests and a reference solution (`solution/`, shown as **Solution**). You edit your own copy of the starter in **Your code**, and the tests run with **Run tests**. A starter always fails with `Not implemented: <function>`. Your job is to make it pass.
 

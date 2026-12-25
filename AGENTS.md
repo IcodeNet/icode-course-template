@@ -16,6 +16,61 @@ Build **<course title>** as an Icode Workshop course in `course/`: every step co
 - Each step folder holds `lab.json`, `README.md`, `problem/` (failing starter and tests) and `solution/` (passing). The test files are identical in both. Step logic stays inside its step.
 - TypeScript strict mode, Vitest. Add dependencies only when a step needs them.
 
+## Opening
+Every course opens with Module 0, before any lesson. Its first step states the goal, explains the main terms in plain English and shows where the course fits on the path to becoming an AI engineer. The paragraphs start with **The goal.**, **The main terms.** and **Where this course fits.**, and `npm test` fails without them. Write it first, not last.
+
+## Plan a course from these examples
+Before you write any lesson, write the plan of the course in the shape below and check it against the examples. Each one turns a request into a structure that fits the path to becoming an AI engineer.
+
+A plan has seven parts: **problem**, **goal**, **main terms**, **before** (what the learner already has), **lessons** (each one uses the one before it), **ends with** (what the learner has built), and **next** (which course uses that).
+
+### Example 1: a base course
+**Request:** "A course on prompt engineering, with local models."
+
+- **Problem:** a model knows a lot about the world and nothing about your work.
+- **Goal:** turn a vague task into a reliable request, check what comes back, and show with numbers that it works.
+- **Main terms:** prompt engineering (how do I ask?), in-context learning (how does the model pick up my task?), context engineering (what should the model see?).
+- **Before:** simple Python. Homer AI helps, and is not required.
+- **Lessons:** Module 0, the opening, with a first small exercise that shows the problem. Then how a model picks its next word → zero-shot → few-shot → chain-of-thought → self-consistency → templates → grounded answers → roles and code → measuring.
+- **Ends with:** a score that shows which of two prompts is better.
+- **Next:** LangChain and LangGraph uses the templates. AI Agents and Evals builds on the scoring.
+
+### Example 2: a course in the middle of the path
+**Request:** "A course on classic machine learning and text analysis."
+
+- **Problem:** teams use a large language model for jobs that a small, cheap model does better.
+- **Goal:** predict a number, sort items and find groups in data, and say when a language model is the wrong tool.
+- **Main terms:** regression (predict a number), classification (choose a label), clustering (find groups with no labels), feature (a fact about each item that the model uses).
+- **Before:** scoring against trusted answers, from the prompt engineering course. Link to it and do not teach it again.
+- **Lessons:** Module 0, the opening: guess tomorrow's hotel bookings by eye, then see how far off you are. Then regression → classification → clustering → preparing features → serving a model → names and moods in text → summaries checked for faithfulness → classic model or language model?
+- **Ends with:** the same task solved both ways, compared on quality, speed and cost.
+- **Next:** RAG and semantic search uses the idea of similar items being close together.
+
+### Example 3: an advanced course
+**Request:** "A course on governance and compliance for AI."
+
+- **Problem:** a system can work well on average and still treat some people unfairly, and nobody can explain why.
+- **Goal:** test a system for unfair results, explain one decision, and write the record that a regulator or client asks for.
+- **Main terms:** bias (results that are worse for some groups), explainability (why did it decide this?), model card (a one-page record of what a model does and its limits), impact assessment (what could go wrong, for whom, and what you do about it).
+- **Before:** a system worth governing. The learner brings the agent or search service from an earlier course on the path.
+- **Lessons:** Module 0, the opening: one invented loan decision, and three questions you cannot answer yet. Then what the rules ask → impact assessment → fairness test → reducing a measured bias → explaining a decision → model card → audit trail → controls in code.
+- **Ends with:** a complete evidence pack for the learner's own system.
+- **Next:** it is the last step on the path, so it points back to the systems that the learner can now release with evidence.
+
+### What to avoid
+**Request:** "A course on prompt engineering."
+
+> Lesson 1: Temperature. A model turns scores into probabilities with the softmax function...
+
+This is correct, tested and wrong as a course. Nobody said what the course is for, what the words in its title mean, or why temperature matters to them. The lessons are a list of topics, and a reader who finishes one has no reason to open the next. Fix it with the opening first: problem, goal, main terms, path. Then each lesson starts by saying what the last one left unsolved.
+
+### Check the plan
+- Can a newcomer say what they will be able to do at the end, after reading only the goal?
+- Does each lesson need the one before it? If two can swap places, say why they are in this order.
+- Does another course already teach a lesson? Link to it.
+- Does the next course on the path use what this one ends with?
+- Is every example your own?
+
 ## Lab lifecycle
 Every hands-on step is written in this order:
 1. **Lesson:** Concept, then Theory, written for someone meeting the idea for the first time.
