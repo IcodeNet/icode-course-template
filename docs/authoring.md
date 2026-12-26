@@ -19,13 +19,15 @@ course/
 
 Learners see step numbers within each module (`0.1`, `1.1`): the number at the start of the module title, a dot, and the step's position in the module. Folder IDs are internal two-digit IDs, unique across the course.
 
+The rule for folder IDs: each module owns the block `M0`–`M9`, where M is its number (Module 1 owns `10`–`19`, Module 2 owns `20`–`29`), its steps take IDs in order from the start of the block, with Module 0 starting at `01`, and its recap is the module's last step. Write a step as its learner number, such as step 1.2, and give the folder ID only where a path needs it.
+
 ## Plan the course
 
 Write the plan before the lessons: problem, goal, main terms, before, lessons, ends with, next. [AGENTS.md](../AGENTS.md) has three worked examples and one to avoid, under "Plan a course from these examples".
 
 ## Write the opening first
 
-Module 0 comes before every lesson. Its first step answers four questions for someone who has just arrived: what the course is for, what the main terms mean, how the lessons lead to the goal, and where the course sits on the path to becoming an AI engineer. Three paragraphs start with fixed words, which `npm test` looks for: **The goal.**, **The main terms.** and **Where this course fits.** Lesson 1 then starts by linking back to it.
+Module 0 comes before every lesson. Its first step answers four questions for someone who has just arrived: what the course is for, what the main terms mean, how the lessons lead to the goal, and where the course sits on the path to becoming an AI engineer. Three paragraphs start with fixed words, which `npm test` looks for: **The goal.**, **The main terms.** and **Where this course fits.** Step 1.1 then starts by linking back to it.
 
 The workshop also has a home page, which opens before any step. It shows `course/exercises/README.md` above the outline, and the `subtitle` from `course.json` under the title. Put the same three paragraphs there in short: one sentence, a small table and a numbered list of the path are enough.
 
@@ -33,7 +35,7 @@ The workshop also has a home page, which opens before any step. It shows `course
 
 ## Add a module
 
-1. Reserve a block of step IDs for it, with room to grow (for example `10`–`19` for Module 2).
+1. Reserve a block of step IDs for it, with room to grow (for example `20`–`29` for Module 2).
 2. Add the module to `modules` in `course/course.json`. Its title starts with its number: `"Module 2 · Evaluation"`.
 3. Add its steps (below), ending with one recap.
 
@@ -51,7 +53,7 @@ The workshop also has a home page, which opens before any step. It shows `course
 
 ## Add a recap
 
-Each module ends with exactly one recap step (Module 0 may be a single opening step with no recap):
+Each module ends with exactly one recap step:
 
 - `lab.json` has `"isRecap": true`, `"entry": "notes.md"`, a `task`, and no `testScript`.
 - `problem/` and `solution/` each hold only `notes.md`, with the same content.

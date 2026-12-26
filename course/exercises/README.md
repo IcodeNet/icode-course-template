@@ -1,4 +1,4 @@
-This is the course home page, the first thing a learner sees. Say in one or two sentences which problem the course solves. Keep the page short, so that the outline below stays in view. Step 01 explains everything in full.
+This is the course home page, the first thing a learner sees. Say in one or two sentences which problem the course solves. Keep the page short, so that the outline below stays in view. Step 0.1 explains everything in full.
 
 **The goal.** Say in one sentence what the learner can do at the end.
 
