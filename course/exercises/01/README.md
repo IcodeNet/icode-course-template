@@ -18,7 +18,7 @@ Why it matters: a course that runs its own claims is easier to trust and easier 
 
 ## Theory
 
-**The main terms.** Explain the few terms that the whole course rests on, in plain English, and how they differ from each other. Give one example of each. A learner meets these words in every lesson, so they come before lesson 1.
+**The main terms.** Explain the few terms that the whole course rests on, in plain English, and how they differ from each other. Give one example of each. A learner meets these words in every lesson, so they come before step 1.1.
 
 **Where this course fits.** Show the path to becoming an AI engineer: what comes before this course, what it adds, and what comes next, with a link to each course.
 

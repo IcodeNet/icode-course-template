@@ -46,14 +46,14 @@
           "id": "slugify",
           "title": "Turn titles into URL slugs",
           "steps": [
-            "03"
+            "10"
           ]
         },
         {
           "id": "module-recap",
           "title": "Recap: what we learned",
           "steps": [
-            "04"
+            "11"
           ]
         }
       ]
