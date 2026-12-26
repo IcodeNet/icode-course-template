@@ -12,7 +12,7 @@ Build **<course title>** as an Icode Workshop course in `course/`: every step co
 
 ## Course structure
 - `course/` is a standalone npm project. The engine is pinned by commit in `course/icode/engine.json`; change the pin only in its own reviewed PR, after `npm test` and `npm run test:browser` pass on the new commit.
-- Modules are listed in `course/course.json`. Each module is a block of two-digit step IDs and ends with exactly one recap step. Module 0 may be a single opening step with no recap.
+- Modules are listed in `course/course.json`. Folder IDs: a block per module, ascending, recap last; never reuse an ID a published course has used, so gaps are fine. Each module owns the block `M0`–`M9`, where M is its number (Module 1 owns `10`–`19`, Module 2 owns `20`–`29`), and a new course starts Module 0 at `01`. Learners see module and step numbers (`0.1`, `1.2`), never folder IDs, so lessons and docs write a step as step 1.2. Once a course is published, keep existing step IDs; give a new step the next free ID in its module's block, even if that is out of order, and never renumber the recap. See [`docs/authoring.md`](docs/authoring.md).
 - Each step folder holds `lab.json`, `README.md`, `problem/` (failing starter and tests) and `solution/` (passing). The test files are identical in both. Step logic stays inside its step.
 - TypeScript strict mode, Vitest. Add dependencies only when a step needs them.
 
